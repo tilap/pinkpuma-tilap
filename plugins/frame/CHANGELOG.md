@@ -9,6 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `ARCHITECTURE.md`: the thinking, building and tooling layers of the skills.
+- Gate C item 8: the final review looks for defects in the code.
 
 ### Changed
 
@@ -19,6 +20,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   request, CI and run report. It also builds an issue that already is a ticket with
   checkable acceptance criteria, without asking for a complete specification.
 - `to-spec` and `to-tickets` publish with the tool at hand and hold no GitHub command.
+- Sub-agents are started without a chosen model or effort. `implement` no longer asks for a
+  less costly model on routine tickets.
+- An agent review, of the plan or of the finished feature, is one full review and at most one
+  of the corrections, instead of four. Only a ticket contrary to the need or a part of it no
+  ticket carries, a test no correct code can pass, a command that cannot run or wrong
+  behaviour blocks; the rest is reported and left unfixed. A blocking finding left after the second review is fixed and stated, and
+  the run stops only when the fix needs a decision.
+- A ticket names its test cases instead of giving them as Given / When / Then data. Gate A
+  loses its item on numeric results, and the items after it move up by one.
+- Tests that call a model are no longer run while building: `implement` runs them once after
+  the last correction, in parallel, on the session's model, then runs the failed cases once
+  more. A long command is awaited once.
+- A need is a single ticket unless two results can be delivered separately, other work
+  depends on a shared structure, or a part does not fit one run. A few added lines join the
+  ticket they depend on. `ship` cuts with the same rule as `to-tickets`.
+- A cut run can be resumed: worktrees live outside temporary directories, `implement` states
+  a "ticket merged" event, and `ship` pushes the feature branch after each ticket and keeps a
+  state comment saying where to resume.
 
 ## [0.4.0] - 2026-11-28
 

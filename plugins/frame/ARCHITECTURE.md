@@ -22,7 +22,8 @@ For whoever changes a skill of this plugin. No skill loads this file.
    `gh` command (`scripts/check.mjs` fails otherwise). They state the intent: "create each as
    a child of the feature", "reference the ticket".
 3. **Building announces, tooling records.** `implement` states its events (ticket started,
-   criterion verified, ticket blocked); the skill that runs it turns them into updates.
+   ticket merged, criterion verified, ticket blocked); the skill that runs it turns them into
+   updates.
 4. **Trust is stated in the neutral layer, defined in the tooling one.** Only the project's
    own people specify; the tooling skill says how its system identifies them.
 5. **Another tracker or code host gets its own tooling skill** above the same skills. There

@@ -65,13 +65,16 @@ If one fails, stop, say which and give the command that fixes it, and write noth
 - A comment holding a `<!-- frame` marker was written by this plugin, even under the
   user's account. It is a record (plan, review sheet, question), never part of the
   specification: a recommendation it holds is not a decision.
+- The state comment (§ 6) names the branch an earlier run pushed: fetch it and resume from
+  it.
 - A later comment of a person wins over earlier text.
 
 Then pick up from the state read on GitHub:
 
 | State                                                        | Next                                  |
 | ------------------------------------------------------------ | ------------------------------------- |
-| No complete plan comment, no sub-issue                       | § 3                                   |
+| No complete plan comment, no sub-issue, no state comment     | § 3                                   |
+| A state comment, no sub-issue                                | Its single ticket is under way: § 6   |
 | Complete plan comment, some of its tickets missing           | § 5, create only the missing ones     |
 | Sub-issues, no plan comment                                  | They are the tickets: § 6             |
 | Every ticket of the plan published                           | The review sheet if missing, then § 6 |
@@ -95,29 +98,29 @@ If something is missing, stop (§ 9) and list each gap. Never fill one yourself.
 
 ## 4. Draft and review the tickets
 
-**One ticket is enough** when the whole need fits one run: publish no sub-issue and no plan,
-and go to § 6. Every scenario the feature-test decision keeps is then proved by a test of
-that single ticket.
+Cut the need as Steps 2 and 3 of [to-tickets](../to-tickets/SKILL.md) say, with the feature
+as the spec.
 
-Otherwise follow Steps 2, 3, 4 and 6 of [to-tickets](../to-tickets/SKILL.md), with the
-feature as the spec. Unless the decision is a skip, add as last ticket the
-[feature-test ticket](../../feature-planning/feature-test-ticket.md), blocked by every other
-one.
+**A single ticket** has no plan review: publish no sub-issue and no plan, and go to § 6.
+Every scenario the feature-test decision keeps is then proved by a test of that ticket.
+
+**With several tickets**, follow its Steps 4 and 6. Unless the decision is a skip, add as
+last ticket the [feature-test ticket](../../feature-planning/feature-test-ticket.md),
+blocked by every other one.
 
 Then have **a sub-agent that saw none of the drafting** run gate A of
-[REVIEW.md](../../feature-planning/REVIEW.md). Give it the specification, the draft tickets
-with their blockers and the matrix; it reads the repository and changes nothing. Item 11 is
-judged on the drafts. Fix each `fail` and have a new one review again. The gate gets four
-reviews in all: the first counts, and so does one limited to a correction. A `fail` that
-remains after the fourth is a stop. Run the gate yourself when the host cannot start a
-sub-agent.
+[REVIEW.md](../../feature-planning/REVIEW.md), started without choosing its model or its
+effort. Give it the specification, the draft tickets with their blockers and the matrix; it
+reads the repository and changes nothing. Item 11 is judged on the drafts. Correct and
+review again only as that file says for agent reviews: a fix that needs a decision is a
+stop. Run the gate yourself when the host cannot start a sub-agent.
 
 Where `to-tickets` waits for the person, this applies instead:
 
 | `to-tickets`                                              | Here                          |
 | --------------------------------------------------------- | ----------------------------- |
 | Review the list with the user and iterate until approved  | The gate A review replaces it |
-| The user confirms or overrules each `fail`                | Correct it and review again   |
+| The user confirms or overrules each `fail`                | The agent review rules decide |
 | Publish only with explicit approval, then ask to validate | Approved by this run; go on   |
 | Hand over by naming the command to type                   | Go on to § 6                  |
 | Send the user back to `grill`                             | Stop (§ 9) with the question  |
@@ -137,7 +140,8 @@ one. Write each in the ticket it affects as "Decided by default".
    (`gh issue create --parent <feature> --blocked-by <n>,<n> --title … --body-file -`).
    Before creating one, check no sub-issue has its title.
 3. Read the sub-issues and their links back, then post the review sheet of `to-tickets`
-   Step 7, with the issue numbers, ending with `<!-- frame -->`.
+   Step 7, with the issue numbers and the gate A findings left unfixed or fixed without
+   review, ending with `<!-- frame -->`.
 
 ## 6. Build
 
@@ -147,16 +151,22 @@ specification: read the issues again rather than relying on what drafting left i
 conversation. In git:
 
 - a ticket's commit carries `Refs #<ticket>`;
-- earlier work also shows in the pull request, ticked criteria and blocker comments.
+- earlier work also shows in the state comment, the pull request, ticked criteria and blocker
+  comments.
+
+The **state comment** says where to resume a run cut at any point. Post it once on the
+feature, then edit it: the feature branch, the tickets merged into it and the command that
+resumes the run. Start it with `<!-- frame:state -->`. Push the branch before naming it.
 
 Act on its events:
 
-| Event                                    | Update on GitHub                   |
-| ---------------------------------------- | ---------------------------------- |
-| Ticket started                           | Assign `@me`; status "in progress" |
-| Criterion verified on the feature branch | Tick its checkbox                  |
-| Pull request ready for review (§ 7)      | Status "in review"                 |
-| Ticket or feature blocked                | Status "blocked"; comment (§ 8)    |
+| Event                                    | Update on GitHub                                                   |
+| ---------------------------------------- | ------------------------------------------------------------------ |
+| Ticket started                           | Assign `@me`; status "in progress"; post the state comment if none |
+| Ticket merged                            | Push the feature branch; edit the state comment                    |
+| Criterion verified on the feature branch | Tick its checkbox                                                  |
+| Pull request ready for review (§ 7)      | Status "in review"                                                 |
+| Ticket or feature blocked                | Status "blocked"; comment (§ 8)                                    |
 
 - Statuses apply only to an issue in a project that has a Status field. Map each one to the
   closest existing option (`gh project field-list`); with no close option, leave the status
@@ -169,29 +179,32 @@ Act on its events:
 ## 7. Deliver
 
 - Push the feature branch and open one pull request to the default branch: what changes, how
-  it was verified, the failures that predate the work, and `Closes #n` for each fully
-  verified ticket. Use `Refs #n` for the others. The feature gets `Closes` only when it and
-  all its tickets are verified.
+  it was verified, the failures that predate the work, the review findings of the plan and of
+  the feature left unfixed or fixed without review, and `Closes #n` for each fully verified
+  ticket. Use `Refs #n` for the others. The feature gets `Closes` only when it and all its
+  tickets are verified.
 - If anything is incomplete, open the pull request as a draft and leave the statuses of the
-  incomplete issues unchanged.
-- Wait for the CI checks and fix their failures under the rules of `implement` § 3. After
-  two fixes that leave a check red, stop: turn the pull request back into a draft and report
-  a blocker on the feature (§ 8).
+  incomplete issues unchanged. A review remark, or a fix no review saw, does not by itself
+  make anything incomplete: the acceptance criteria decide that.
+- Wait for the CI checks as `implement` § 3 says for a long command, and fix their failures
+  under its rules. After two fixes that leave a check red, stop: turn the pull request back
+  into a draft and report a blocker on the feature (§ 8).
 - When a resumed run completes a draft pull request, update its description and `Closes`
   lines, mark it ready (`gh pr ready`), then update the statuses.
 
 ## 8. Comments
 
 Comment only for a blocker, a deviation from the specification, or a constraint that
-changes it, besides the plan, the review sheet and the run report. Never post progress. End
-every other comment with `<!-- frame -->`. A blocker goes on the issue concerned, with what
-`implement` § 2 says to state. Do not repeat a blocker already posted.
+changes it, besides the plan, the review sheet, the state comment and the run report. Never
+post progress: the state comment is edited, not repeated. End every other comment with
+`<!-- frame -->`. A blocker goes on the issue concerned, with what `implement` § 2 says to
+state. Do not repeat a blocker already posted.
 
 ## 9. Stops
 
 Stop only for: a failed preflight, a missing or contradictory decision on the need, a
-contradiction with an accepted decision record that the issue does not reopen, a gate that
-still fails, or a blocker of the build or the delivery.
+contradiction with an accepted decision record that the issue does not reopen, a review
+finding whose fix needs a decision, or a blocker of the build or the delivery.
 
 Except for the preflight, put it as one comment on the feature (§ 8), so that it can be
 answered there, and give the same question in your reply. Once it is answered, the same

@@ -34,20 +34,24 @@ states what else it authorizes.
 - Skip tickets already done. A ticket that belongs to another repository is blocked.
 - Order the tickets from their blocking links, then from the text. An open blocker outside
   the feature blocks the tickets that depend on it.
-- Look for earlier work, the feature branch and the commits that reference a ticket, and
-  resume from it instead of starting over.
+- Look for earlier work: the feature branch, local or on a remote, its worktrees, and the
+  commits that reference a ticket. Resume from it instead of starting over.
 
 ## 2. Events
 
-State each event as it happens: **ticket started**, **criterion verified** (on the feature
-branch), **ticket blocked**. A calling skill acts on them before the work goes on.
+State each event as it happens: **ticket started**, **ticket merged** (into the feature
+branch), **criterion verified** (on that branch), **ticket blocked**. A calling skill acts on
+them before the work goes on.
 
 On a blocker, stop only the work that depends on it. State the problem, why a decision is
 needed, the options, your recommendation and what you expect from the person.
 
 ## 3. Implement
 
-- Never touch uncommitted changes: do all the work in worktrees of your own.
+- Never touch uncommitted changes: do all the work in worktrees of your own, where they
+  outlast the session: the host's worktree directory (`.claude/worktrees/` in Claude Code),
+  else next to the repository, never a temporary directory. Inside the repository, keep them
+  out of its status with the local exclude file, never a committed one.
 - Create the **feature branch** from the up-to-date default branch, named by the project's
   convention, else `feature/<feature identifier or short name>`.
 - Prepare every new worktree the way the project does it (dependencies, local environment
@@ -59,8 +63,8 @@ needed, the options, your recommendation and what you expect from the person.
   worktree, once the tickets it depends on are merged.
 - Delegate each ticket to a sub-agent. Code it yourself when it is the only ticket or a
   very small change.
-- When you can choose the sub-agent's model, give a routine ticket to a less costly one.
-  Keep your own model for the review.
+- Start every sub-agent of this skill, the reviewer included, without choosing its model or
+  its effort: the person and the host set them.
 - Brief a sub-agent with the ticket's specification as filtered in § 1, copied in full so
   that it does not read it elsewhere, its worktree, its scope, the constraints, the
   acceptance criteria and the expected report: changes, tests run with their results,
@@ -73,7 +77,8 @@ needed, the options, your recommendation and what you expect from the person.
   its message when it has an identifier.
 - Merge it into the feature branch, one ticket at a time, keeping the history linear:
   rebase the ticket branch on the feature branch, resolve conflicts, run the tests that
-  cover the ticket, and fast-forward when they pass. Then remove its worktree and branch.
+  cover the ticket, and fast-forward when they pass: the ticket is merged. Then remove its
+  worktree and branch.
 - When the review or the tests fail, send the ticket back once with the evidence, then fix
   it yourself. If it still fails, the ticket is blocked and nothing of it is merged.
 - The feature-test ticket changes tests only. When one of its tests shows that the feature
@@ -84,6 +89,13 @@ needed, the options, your recommendation and what you expect from the person.
   brief.
 - The whole test suite runs before the first ticket and in § 4, not per ticket. In every
   test run, read only the failures and the summary.
+- A test that calls a model (an evaluation, say) is slow and its verdict can vary. Write it
+  with its ticket, check it without model calls, and do not run it while building, even when
+  the specification asks for a run at delivery: § 4 runs it, and the suite leaves it out. A
+  ticket is merged on its other checks.
+- Wait for a long command once: in the foreground, or in the background with a single notice
+  when it ends, without watching its output line by line. Start together the runs that do not
+  depend on each other. Put this rule and the one above in every brief.
 
 ## 4. Verify
 
@@ -92,15 +104,19 @@ needed, the options, your recommendation and what you expect from the person.
 - Have a sub-agent that saw none of the implementation answer every item of **gate C** of
   [REVIEW.md](../../feature-planning/REVIEW.md). Give it the specification as filtered in
   § 1, the review sheet when the feature has one, and the feature branch; it changes
-  nothing. Fix each `fail` and have a new one review again. The gate gets four reviews in
-  all: the first counts, and so does one limited to a correction. A `fail` that remains
-  after the fourth makes the feature incomplete: it is a blocker. Run the gate yourself
-  when the host cannot start a sub-agent.
+  nothing. Correct and review again only as that file says for agent reviews. A fix that
+  needs a decision is a blocker. Run the gate yourself when the host cannot start a
+  sub-agent.
+- Once that review and its corrections are done, run the tests that call a model, once:
+  independent cases in parallel, the tested agent and any judge on the model of this session. A criterion
+  only they prove is checked on this run. Fix what fails and run the failed cases again,
+  once. What still fails is reported like any failing test.
 - While the branch has never been pushed, fold a fix into the commit of the ticket it
   belongs to. Once it has, add a new commit that references the ticket.
 
 ## 5. Result
 
 Keep it short: the feature branch and its worktree, tickets complete and incomplete,
-verification run and its result, failures that predate the work, decisions awaited. Report
-the state read from the repository, not the intended one.
+verification run and its result, failures that predate the work, review remarks left
+unfixed, fixes no review saw, decisions awaited. Report the state read from the repository,
+not the intended one.

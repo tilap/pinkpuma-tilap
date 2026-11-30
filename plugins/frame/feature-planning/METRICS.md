@@ -86,7 +86,7 @@ command: ship | feature: #42 | run: 1 | status: completed | tool: claude-code
 | `planning`     | `ship` starts drafting the tickets  |
 | `build`        | The feature branch is worked on     |
 | `verification` | The checks on the whole feature run |
-| `delivery`     | The feature branch is first pushed  |
+| `delivery`     | `ship` starts delivering the branch |
 
 | `agent`          | Who                                        |
 | ---------------- | ------------------------------------------ |

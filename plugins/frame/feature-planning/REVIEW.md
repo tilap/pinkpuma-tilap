@@ -21,9 +21,24 @@ criteria that can fail in the tickets, and a review sheet on the feature.
 ## How to report
 
 Whoever runs a gate answers **every item** with `pass`, `fail` or `n/a`, and for each
-`fail` or `n/a` one line of evidence. A single `fail` blocks the gate. Do not summarise
-("looks fine"): the point of the list is that nothing is skipped. A reviewer that is an
-agent returns the same table.
+`fail` or `n/a` one line of evidence. A single `fail` blocks the gate, except in an agent
+review (below). Do not summarise ("looks fine"): the point of the list is that nothing is
+skipped. A reviewer that is an agent returns the same table.
+
+## Agent reviews
+
+When `ship` or `implement` has an agent run gate A or gate C:
+
+- A `fail` is **blocking** when it is a ticket contrary to the need or a part of the need no
+  ticket carries, a test no correct code can pass, a command that cannot run, or wrong
+  behaviour. Any other `fail` is a **remark**: the reviewer marks it so, and it is reported
+  and left unfixed.
+- A gate gets one full review. When that finds blocking fails, fix them and have a new
+  reviewer check those corrections and what they changed, nothing else.
+- A blocking fail left after this second review is fixed without another one, covered by a
+  test when it is code, and stated in the run's result and its pull request. Stop only when
+  the fix needs a person's decision.
+- What an item asks as *Evidence* is written for a `fail` or an `n/a`, not for a `pass`.
 
 ## Gate A — Plan (before release)
 
@@ -55,27 +70,20 @@ Run after the tickets are published and before any ready label is added.
 11. **Tickets are readable.** Each ticket has a title and a body, is a child of the feature
     where the tracker has such links, and its blockers are set. *Evidence*: the checks table
     of `to-tickets` Step 6.
-12. **Tests are specified first.** Each ticket has a Tests section — cases in Given / When /
-    Then covering its rules and scenarios, the interface under test named, the test file and
-    framework given — or an explicit `Tests: none` with its reason and the existing check
-    that guards it. *Evidence*: per ticket, the cases or the reason. *On fail*: write the
-    cases, or state why there are none; a ticket cannot go out without one or the other.
-13. **Every numeric Then is produced by its own Given.** For each case whose Then holds a
-    number (a page size, a cap, a count after a filter), the Given seeds the data that
-    yields that number, past the bound when there is one, and no case relies on two sets of
-    data. *Evidence*: per case, the arithmetic from Given to Then in one line. *On fail*:
-    rewrite the Given or split the case; a Then the tests agent must complete by guessing
-    is how it writes a test no implementation can pass.
-
-14. **Shared state is sequenced.** Any two tickets that change the same shared artifact
+12. **Tests are named first.** Each ticket has a Tests section — a named case for each rule
+    and scenario it carries, the interface under test, the test file and framework — or an
+    explicit `Tests: none` with its reason and the existing check that guards it.
+    *Evidence*: per ticket, the cases or the reason. *On fail*: name the cases, or state why
+    there are none; a ticket cannot go out without one or the other.
+13. **Shared state is sequenced.** Any two tickets that change the same shared artifact
     (schema and migrations, lockfile, generated file, configuration) are chained by *blocked
     by*. *Evidence*: the pairs, and the edge that orders each. *On fail*: add the edge.
-15. **Shared rules are set once and consistent.** For each rule several tickets rely on (the
+14. **Shared rules are set once and consistent.** For each rule several tickets rely on (the
     identity or key of a record, a naming rule, an interface), the first ticket that creates
     it states it exactly, and no later ticket's case contradicts it. *Evidence*: per rule, the
     ticket that sets it and the later cases checked against it. *On fail*: correct the first
     ticket, or add the missing ticket, before release.
-16. **Prerequisites exist.** Every package, file, record or decision a ticket names exists on
+15. **Prerequisites exist.** Every package, file, record or decision a ticket names exists on
     the branch work starts from, or is created by a ticket it is blocked by. *Evidence*: per
     name, where it is (branch, or ticket number). *On fail*: merge the prerequisite first.
 
@@ -100,7 +108,7 @@ Run after gate A, before any ready label is added.
 4. **The base branch is ready.** Everything the tickets rely on is merged on the branch the
    feature will be cut from, and nothing is merged on it after the feature opens that the
    feature must see (the feature branch is cut once). *Evidence*: the branch, and the
-   prerequisites of gate A item 16 found on it. *On fail*: merge first, then release.
+   prerequisites of gate A item 15 found on it. *On fail*: merge first, then release.
 5. **The system's settings fit the plan.** The project's mason configuration (parallelism,
    install step, test command) matches what the plan assumes: ticket parallelism is 1 unless
    tickets never touch the same shared files; dependencies are installed before the checks
@@ -132,11 +140,16 @@ Run after gate A, before any ready label is added.
    test that now exists in the cumulative diff. A rule or scenario with no test is a `fail`.
 2. **Scenarios hold together.** Each acceptance scenario `S*`, played end to end at its
    seam on the feature branch, gives the expected result — not only inside its own
-   ticket. *Evidence*: the command or test run and its output.
+   ticket. *Evidence*: the command or test run and its output. In an agent review, a
+   scenario that only a test calling a model can prove is `n/a`: that test runs after.
 3. **Tickets that did not land are accounted for.** A feature can land without some of its
    tickets: list which are missing and which rule or scenario each leaves uncovered.
 4. **No scope creep** across the whole diff against the spec's Out of scope.
 5. **Documentation updates** are all written, and the index or entry each names exists.
 6. **Cross-feature regression.** The project's full check suite passes on the feature
-   branch, not only the per-ticket runs.
+   branch, not only the per-ticket runs. In an agent review, tests calling a model are
+   apart: they run after.
 7. **The feature body still describes what was built.** If the work diverged, say where.
+8. **The code holds no defect.** Reading the cumulative diff, and running what looks
+   doubtful, no behaviour it adds or changes is wrong. *Evidence*: per defect, the input,
+   the result and the expected one. *On fail*: fix it, with a test.

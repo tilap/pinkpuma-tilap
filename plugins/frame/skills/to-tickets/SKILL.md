@@ -46,9 +46,12 @@ Each ticket is a **tracer bullet**:
 - It fits **one agent run** with no memory of this conversation or of the spec.
 
 Test every ticket with *what can I check when this one is done?* No answer means it is a
-layer, not a slice — merge or re-cut. Avoid over-decomposition too: if the whole need fits
-one run, propose a single ticket. A ticket too small to check anything new belongs in a
-neighbour.
+layer, not a slice — merge or re-cut.
+
+**Cut only for a reason.** The need is a single ticket unless two results can be delivered
+separately, other work depends on a shared structure, or a part does not fit one agent run.
+A few added lines go in the ticket they depend on, and so does a ticket too small to check
+anything new.
 
 Give each ticket its **blocking edges**: the tickets that must be done first. Keep only
 edges that genuinely gate the work; no cycles. More tickets with no blockers means more
@@ -102,29 +105,18 @@ what is already merged. So:
   starts from, or is created by a ticket it is blocked by. Otherwise it goes out as a
   prerequisite for the person, not as a ticket.
 
-**Specify the tests, so they can be checked.** The ticket defines its tests — as cases,
-never as test code — so that whoever builds it knows what to prove and the reviewer can
-match criterion to test. Do not promise who writes them or when: a builder that writes code
-and tests together (mason's producer does) satisfies the ticket as well as a separate one,
-and a promise the system does not keep misleads the reviewer (gate B in
-[REVIEW.md](../../feature-planning/REVIEW.md)). In a **Tests** section, give:
+**Name the tests, so they can be checked.** The ticket names its test cases, without
+writing them, so that whoever builds it knows what to prove and the reviewer can match
+criterion to test. Do not promise who writes them or when: a promise the system does not
+keep misleads the reviewer (gate B in [REVIEW.md](../../feature-planning/REVIEW.md)). In a
+**Tests** section, give:
 
-- one or more **cases** per criterion, as Given / When / Then: the nominal path, the edges
-  (empty, limit, duplicate), and the refusals the spec requires. Each case names the rule
-  or scenario it covers (`R2`, `S4`);
-- **one data set per case, and a Given that makes the Then observable.** A Then with a
-  number in it (a page of 50, a cap of 200, 3 rows kept by a filter) names in its Given the
-  data that produces that number, past any bound: "Given 210 notes on one day, when
-  listing with limit 500, then 200" — never "Given 60 notes … then at most 200", which no
-  seed of 60 can show. A criterion that needs two sets of data (60 rows for the page, more
-  than 200 for the cap) is two cases. The agent that writes the tests seeds exactly what
-  the Given says; a Given it has to complete by guessing is where the tests go wrong;
+- one line per **case**, named by the behaviour it proves: the nominal path, the edges
+  (empty, limit, duplicate) and the refusals the spec requires. Each names the rule or
+  scenario it covers (`R2`, `S4`). No data table: whoever writes the test chooses its data;
 - the **seam and the interface under test**: the public function, endpoint or command, with
-  its name, signature, inputs and outputs. Tests are written against something that does not
-  exist yet; without the interface they would fail on a missing import instead of on the
-  missing behaviour, and prove nothing;
-- **where** they go: the test file to add or extend and the framework already in use;
-- what a case does at the starting commit: it fails because the behaviour is absent.
+  its name, signature, inputs and outputs;
+- **where** they go: the test file to add or extend and the framework already in use.
 
 A ticket that cannot be tested first — styling, configuration, documentation, a
 behaviour-preserving prefactoring — says `Tests: none — <reason>` and names the existing
@@ -151,9 +143,8 @@ build order appear as a block rather than a priority? Should any ticket be merge
 Run these checks over every ticket and over the feature, and report the result as a short
 table (ticket × check). Fix what fails: a missing title or body, a cycle, a ticket that
 relies on a later one, a blocker outside the feature. Also check that no required
-order rests on priorities alone, and that every ticket has a Tests section (cases with
-Given / When / Then and the interface under test named, each numeric Then produced by the
-data its own Given seeds) or an explicit `Tests: none` with its reason and the check that
+order rests on priorities alone, and that every ticket has a Tests section (named cases and
+the interface under test) or an explicit `Tests: none` with its reason and the check that
 guards it.
 
 Then build the **review sheet**, the input of the plan review and of the final review:
@@ -237,12 +228,9 @@ The cases below are what the tests must prove; they are not edited to make the c
   and outputs>
 - **Where**: <test file to add or extend, framework already in use>
 
-| Case    | Given                                                 | When                                       | Then                        | Covers |
-| ------- | ----------------------------------------------------- | ------------------------------------------ | --------------------------- | ------ |
-| nominal | <state>                                               | <action>                                   | <observable result>         | R1     |
-| edge    | <state>                                               | <action>                                   | <observable result>         | S3     |
-| bound   | <more rows than the bound, e.g. 210 notes on one day> | <the request that hits it, e.g. limit 500> | <the bound, e.g. 200 notes> | R4     |
-| refusal | <state>                                               | <action>                                   | <observable result>         | R2     |
+- <Nominal behaviour> (R1)
+- <Edge: empty, at the limit, past it, duplicate> (S3)
+- <Refusal> (R2)
 
 <When nothing can be tested first, replace the above with: "Tests: none — <reason>. Guarded
 by: <existing check>.">
