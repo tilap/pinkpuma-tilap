@@ -72,6 +72,10 @@ its plan, its review sheet, a blocker or a deviation, and stops after two CI fix
 leave a check red. It treats as specification only what owners, members and collaborators of
 the repository wrote.
 
+While it runs, `ship` writes telemetry markers, short `[telemetry …]` lines: one in its
+replies when a step starts and when the run ends, and one at the top of each brief and
+follow-up sent to a sub-agent. A telemetry service can read them to measure the run.
+
 Each run of `ship` ends with one report comment on the issue: time and tokens by step and by
 agent, then the notable difficulties, in the fixed format of
 [METRICS.md](feature-planning/METRICS.md). Token counts come from

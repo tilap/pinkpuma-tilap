@@ -66,6 +66,19 @@ for (const name of pluginNames) {
   }
 }
 
+// The version a skill writes in a telemetry marker is its plugin's manifest version.
+for (const name of pluginNames) {
+  const dir = join(root, "plugins", name);
+  const { version } = readJson(join(dir, ".claude-plugin", "plugin.json"));
+  for (const file of walk(dir).filter((path) => path.endsWith("SKILL.md"))) {
+    for (const match of readFileSync(file, "utf8").matchAll(/\[telemetry [^\]]*\bversion=([^\s\]]+)/g)) {
+      if (match[1] !== version) {
+        fail("telemetry", `${rel(file)}: marker version "${match[1]}" is not the manifest version ${version}`);
+      }
+    }
+  }
+}
+
 // Relative links and ${CLAUDE_PLUGIN_ROOT} paths in Markdown point at files that exist.
 const markdownFiles = walk(root).filter((path) => path.endsWith(".md"));
 for (const file of markdownFiles) {

@@ -10,6 +10,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `ARCHITECTURE.md`: the thinking, building and tooling layers of the skills.
 - Gate C item 8: the final review looks for defects in the code.
+- `ship` writes telemetry markers: one when a step starts and when the run ends, and one on
+  the first line of each brief and follow-up sent to a sub-agent.
 
 ### Changed
 

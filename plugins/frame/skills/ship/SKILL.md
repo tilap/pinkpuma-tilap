@@ -37,6 +37,35 @@ Measure the run from the start of the command, build included, and post its repo
 feature as [METRICS.md](../../feature-planning/METRICS.md) says. Read that file again
 before writing it.
 
+## Telemetry markers
+
+A marker is a line an outside tool reads to measure the run. Write it alone on its line,
+exactly as shown, with each `<…>` replaced and no space inside a value. It never takes a
+command or a tool call of its own, and a missing one never stops the run.
+
+**Steps.** Put the marker in the text of your reply when its step starts, and again each
+time that step starts again:
+
+| Marker                                                                          | When                                                                       |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `[telemetry step=preflight emitter=frame:ship version=0.4.0 issue=<issue URL>]` | First, before § 1. Leave `issue` out if the invocation gives only a number |
+| `[telemetry step=planning]`                                                     | Work on the tickets: § 3 to § 5, a revision included                       |
+| `[telemetry step=build]`                                                        | § 6, and any later change to the code                                      |
+| `[telemetry step=verification]`                                                 | The checks of the assembled feature, once its last ticket is merged        |
+| `[telemetry step=delivery]`                                                     | § 7                                                                        |
+| `[telemetry step=end status=<status>]`                                          | In the final reply, a stop included                                        |
+
+The status is `completed` when the pull request is ready for review, `blocked` otherwise.
+
+**Sub-agents.** The first line of the brief of every sub-agent of the run, whichever file
+has you start it, and of every follow-up sent to it, is
+`[telemetry role=<role> ticket=<number> attempt=<number>]`:
+
+- `role`: what it does, one lowercase word, hyphens allowed (`developer`, `reviewer`);
+- `ticket`: the issue number of its ticket, the feature's for a single ticket. Leave the key
+  out when the work belongs to no single ticket, as the plan review does;
+- `attempt`: 1, then one more each time the work is sent back.
+
 ## 1. Preflight
 
 Check all of this before writing anything:
