@@ -29,6 +29,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the run stops only when the fix needs a decision.
 - A ticket names its test cases instead of giving them as Given / When / Then data. Gate A
   loses its item on numeric results, and the items after it move up by one.
+- Tests that call a model are no longer run while building: `implement` runs them once after
+  the last correction, in parallel, on the session's model, then runs the failed cases once
+  more. A long command is awaited once.
 
 ## [0.4.0] - 2026-11-28
 

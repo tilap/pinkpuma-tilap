@@ -176,9 +176,9 @@ Act on its events:
 - If anything is incomplete, open the pull request as a draft and leave the statuses of the
   incomplete issues unchanged. A review remark, or a fix no review saw, does not by itself
   make anything incomplete: the acceptance criteria decide that.
-- Wait for the CI checks and fix their failures under the rules of `implement` § 3. After
-  two fixes that leave a check red, stop: turn the pull request back into a draft and report
-  a blocker on the feature (§ 8).
+- Wait for the CI checks as `implement` § 3 says for a long command, and fix their failures
+  under its rules. After two fixes that leave a check red, stop: turn the pull request back
+  into a draft and report a blocker on the feature (§ 8).
 - When a resumed run completes a draft pull request, update its description and `Closes`
   lines, mark it ready (`gh pr ready`), then update the statuses.
 

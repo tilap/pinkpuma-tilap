@@ -57,8 +57,9 @@ neither the model nor the effort of a sub-agent. The whole suite runs before the
 ticket, to know what already fails, and again at the end, then a fresh agent reviews the
 assembled feature, the defects of its code included. Each review, of the plan or of the
 feature, is one full pass and at most one on the corrections, and only a defect that would
-make the build wrong blocks. It never weakens or skips a test to get it to pass. Run again,
-it resumes the earlier work.
+make the build wrong blocks. Tests that call a model run once, after the last correction, on
+the session's model, with one more run of the failed cases. It never weakens or skips a test
+to get it to pass. Run again, it resumes the earlier work.
 
 On GitHub, `ship` adds what surrounds the build. It assigns the issues, ticks the verified
 acceptance criteria, moves the project status when there is one, comments only for its plan,

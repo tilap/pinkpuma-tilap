@@ -25,13 +25,14 @@ page), and nothing else.
 
 - [ ] Each scenario above has at least one test whose name contains its id.
 - [ ] Only tests were changed.
-- [ ] The tests pass against the built feature.
+- [ ] The tests pass against the built feature. A test that calls a model is checked without
+      model calls instead: it runs after this ticket.
 
 ## Constraints
 
 - Write tests only; update an existing test only where a scenario above changes it.
 - Do not touch application code.
-- Run the tests against the built feature as you go.
+- Run the tests against the built feature as you go, except those that call a model.
 - A test that fails because the feature does not do what its scenario says is not fixed by
   weakening the test or changing the application: stop and say what the feature does
   instead.

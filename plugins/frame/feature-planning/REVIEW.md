@@ -140,13 +140,15 @@ Run after gate A, before any ready label is added.
    test that now exists in the cumulative diff. A rule or scenario with no test is a `fail`.
 2. **Scenarios hold together.** Each acceptance scenario `S*`, played end to end at its
    seam on the feature branch, gives the expected result — not only inside its own
-   ticket. *Evidence*: the command or test run and its output.
+   ticket. *Evidence*: the command or test run and its output. In an agent review, a
+   scenario that only a test calling a model can prove is `n/a`: that test runs after.
 3. **Tickets that did not land are accounted for.** A feature can land without some of its
    tickets: list which are missing and which rule or scenario each leaves uncovered.
 4. **No scope creep** across the whole diff against the spec's Out of scope.
 5. **Documentation updates** are all written, and the index or entry each names exists.
 6. **Cross-feature regression.** The project's full check suite passes on the feature
-   branch, not only the per-ticket runs.
+   branch, not only the per-ticket runs. In an agent review, tests calling a model are
+   apart: they run after.
 7. **The feature body still describes what was built.** If the work diverged, say where.
 8. **The code holds no defect.** Reading the cumulative diff, and running what looks
    doubtful, no behaviour it adds or changes is wrong. *Evidence*: per defect, the input,

@@ -84,6 +84,13 @@ needed, the options, your recommendation and what you expect from the person.
   brief.
 - The whole test suite runs before the first ticket and in § 4, not per ticket. In every
   test run, read only the failures and the summary.
+- A test that calls a model (an evaluation, say) is slow and its verdict can vary. Write it
+  with its ticket, check it without model calls, and do not run it while building, even when
+  the specification asks for a run at delivery: § 4 runs it, and the suite leaves it out. A
+  ticket is merged on its other checks.
+- Wait for a long command once: in the foreground, or in the background with a single notice
+  when it ends, without watching its output line by line. Start together the runs that do not
+  depend on each other. Put this rule and the one above in every brief.
 
 ## 4. Verify
 
@@ -95,6 +102,10 @@ needed, the options, your recommendation and what you expect from the person.
   nothing. Correct and review again only as that file says for agent reviews. A fix that
   needs a decision is a blocker. Run the gate yourself when the host cannot start a
   sub-agent.
+- Once that review and its corrections are done, run the tests that call a model, once:
+  independent cases in parallel, the tested agent and any judge on the model of this session. A criterion
+  only they prove is checked on this run. Fix what fails and run the failed cases again,
+  once. What still fails is reported like any failing test.
 - While the branch has never been pushed, fold a fix into the commit of the ticket it
   belongs to. Once it has, add a new commit that references the ticket.
 
