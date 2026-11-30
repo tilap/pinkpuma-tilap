@@ -53,8 +53,8 @@ tickets, one confirmed step at a time, and know nothing of any development syste
 
 `implement` builds tickets from any source into a verified feature branch, one commit per
 ticket; it pushes nothing and updates no tracker. With several tickets it delegates the code
-to sub-agents, on a less costly model for routine ones when the host allows it, reviews each
-diff and runs the ticket's tests before merging it. The whole suite runs before the first
+to sub-agents, reviews each diff and runs the ticket's tests before merging it. It chooses
+neither the model nor the effort of a sub-agent. The whole suite runs before the first
 ticket, to know what already fails, and again at the end, then a fresh agent reviews the
 assembled feature. It never weakens or skips a test to get it to pass. Run again, it resumes
 the earlier work.

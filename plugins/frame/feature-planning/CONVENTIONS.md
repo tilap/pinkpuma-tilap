@@ -116,6 +116,8 @@ hint to verify against the code.
 **Facts are your job, not the user's.** Anything the docs or code can answer — how something
 works today, what a module is called — is looked up, never asked.
 
+A sub-agent that helps with any of this is started without choosing its model or its effort.
+
 ### Vocabulary
 
 Write every artifact in the words the project's docs and code already use for domain

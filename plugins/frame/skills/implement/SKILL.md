@@ -59,8 +59,8 @@ needed, the options, your recommendation and what you expect from the person.
   worktree, once the tickets it depends on are merged.
 - Delegate each ticket to a sub-agent. Code it yourself when it is the only ticket or a
   very small change.
-- When you can choose the sub-agent's model, give a routine ticket to a less costly one.
-  Keep your own model for the review.
+- Start every sub-agent of this skill, the reviewer included, without choosing its model or
+  its effort: the person and the host set them.
 - Brief a sub-agent with the ticket's specification as filtered in § 1, copied in full so
   that it does not read it elsewhere, its worktree, its scope, the constraints, the
   acceptance criteria and the expected report: changes, tests run with their results,

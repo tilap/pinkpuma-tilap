@@ -19,6 +19,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   request, CI and run report. It also builds an issue that already is a ticket with
   checkable acceptance criteria, without asking for a complete specification.
 - `to-spec` and `to-tickets` publish with the tool at hand and hold no GitHub command.
+- Sub-agents are started without a chosen model or effort. `implement` no longer asks for a
+  less costly model on routine tickets.
 
 ## [0.4.0] - 2026-11-28
 
