@@ -95,14 +95,15 @@ If something is missing, stop (§ 9) and list each gap. Never fill one yourself.
 
 ## 4. Draft and review the tickets
 
-**One ticket is enough** when the whole need fits one run: publish no sub-issue and no plan,
-and go to § 6. Every scenario the feature-test decision keeps is then proved by a test of
-that single ticket.
+Cut the need as Steps 2 and 3 of [to-tickets](../to-tickets/SKILL.md) say, with the feature
+as the spec.
 
-Otherwise follow Steps 2, 3, 4 and 6 of [to-tickets](../to-tickets/SKILL.md), with the
-feature as the spec. Unless the decision is a skip, add as last ticket the
-[feature-test ticket](../../feature-planning/feature-test-ticket.md), blocked by every other
-one.
+**A single ticket** has no plan review: publish no sub-issue and no plan, and go to § 6.
+Every scenario the feature-test decision keeps is then proved by a test of that ticket.
+
+**With several tickets**, follow its Steps 4 and 6. Unless the decision is a skip, add as
+last ticket the [feature-test ticket](../../feature-planning/feature-test-ticket.md),
+blocked by every other one.
 
 Then have **a sub-agent that saw none of the drafting** run gate A of
 [REVIEW.md](../../feature-planning/REVIEW.md), started without choosing its model or its

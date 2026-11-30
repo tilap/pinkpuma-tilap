@@ -18,7 +18,9 @@ tickets and build them. Install it in the project where the feature is built.
 
 `ship` checks the access, the repository and the issue, drafts the tickets, has a fresh
 agent review the plan, publishes them as sub-issues, builds them by following `implement`,
-and opens one pull request. An issue that has sub-issues, or already is a ticket with
+and opens one pull request. It cuts a need into several tickets only for results delivered
+separately, a shared structure or a part too big for one run: a single ticket is built with
+no sub-issue and no plan review. An issue that has sub-issues, or already is a ticket with
 checkable acceptance criteria, is built as it is. It asks no confirmation. It stops on a
 decision the issue does not hold or on a blocker, with the question as a comment on the
 issue; type the same command again once answered. It needs `gh` authenticated with the

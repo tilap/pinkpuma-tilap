@@ -46,9 +46,12 @@ Each ticket is a **tracer bullet**:
 - It fits **one agent run** with no memory of this conversation or of the spec.
 
 Test every ticket with *what can I check when this one is done?* No answer means it is a
-layer, not a slice — merge or re-cut. Avoid over-decomposition too: if the whole need fits
-one run, propose a single ticket. A ticket too small to check anything new belongs in a
-neighbour.
+layer, not a slice — merge or re-cut.
+
+**Cut only for a reason.** The need is a single ticket unless two results can be delivered
+separately, other work depends on a shared structure, or a part does not fit one agent run.
+A few added lines go in the ticket they depend on, and so does a ticket too small to check
+anything new.
 
 Give each ticket its **blocking edges**: the tickets that must be done first. Keep only
 edges that genuinely gate the work; no cycles. More tickets with no blockers means more

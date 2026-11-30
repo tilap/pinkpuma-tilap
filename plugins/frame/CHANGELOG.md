@@ -32,6 +32,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Tests that call a model are no longer run while building: `implement` runs them once after
   the last correction, in parallel, on the session's model, then runs the failed cases once
   more. A long command is awaited once.
+- A need is a single ticket unless two results can be delivered separately, other work
+  depends on a shared structure, or a part does not fit one run. A few added lines join the
+  ticket they depend on. `ship` cuts with the same rule as `to-tickets`.
 
 ## [0.4.0] - 2026-11-28
 
