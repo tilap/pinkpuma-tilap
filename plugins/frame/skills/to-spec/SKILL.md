@@ -71,8 +71,8 @@ the spec is drafted without a contract.
 2. Search the board for overlapping features; show any hit.
 3. Show the full draft and the title — a real title, not a placeholder. Publish only on
    explicit approval.
-4. Create the feature through the tool for that board (`gh issue create --body-file -` for
-   GitHub; the connector for Linear or Jira; otherwise hand the text over for pasting).
+4. Create the feature with the tool at hand for that board (see Conventions); with none,
+   hand the text over for pasting.
    **Add no label that tells a downstream system to start** (GitHub with mason:
    `feature-ready`): that is the last step of `to-mason`, once the tickets exist.
 5. Report the feature's link and tell the person to type `/frame:to-tickets` **in

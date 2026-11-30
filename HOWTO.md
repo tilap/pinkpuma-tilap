@@ -229,8 +229,9 @@ to run and catches drift mechanically.
 
 `scripts/check.mjs` is that script for this repository: matching manifests, every plugin
 registered in `marketplace.json` and the README, a CHANGELOG heading for the manifest
-version, valid relative links and `${CLAUDE_PLUGIN_ROOT}` paths in Markdown, and the
-one-bullet shape of each `DEFAULT_USAGE.md`. Run it with `node scripts/check.mjs`. The
+version, valid relative links and `${CLAUDE_PLUGIN_ROOT}` paths in Markdown, the
+one-bullet shape of each `DEFAULT_USAGE.md`, and no `gh` command in the `frame` skills
+outside its [tooling layer](plugins/frame/ARCHITECTURE.md). Run it with `node scripts/check.mjs`. The
 `check` workflow (`.github/workflows/check.yml`) runs it, then `claude plugin validate
 --strict --profile directory` on every plugin, on each pull request and each push to
 `main`. Add a new mechanical rule to the script, not to a review habit.

@@ -16,20 +16,17 @@ grill  →  to-spec  →  to-tickets  →  to-mason  →  (development)
 | `to-spec`    | No       | A rich feature spec, published                               | The feature board  |
 | `to-tickets` | No       | Self-contained, dependency-linked tickets, published         | The ticket tracker |
 | `to-mason`   | No       | Labels, the feature-test Ticket, then the release (optional) | The ticket tracker |
-| `ship`       | No       | Tickets, code and the pull request of one grilled issue      | GitHub             |
-| `implement`  | No       | Code and the pull request of an issue and its sub-issues     | GitHub             |
+| `implement`  | No       | A verified branch built from tickets, from any source        | The code           |
+| `ship`       | No       | Tickets, code and the pull request of one issue              | GitHub             |
 
 Only `grill` makes decisions on the need. The others record, slice and build what was
 decided: if they need a decision nobody made, they stop and ask for it rather than
 inventing one.
 
 `grill`, `to-spec` and `to-tickets` know nothing of any development system. `to-mason` is the
-only skill that applies mason's labels and rules; a project built otherwise stops after
-`to-tickets`, and its GitHub tickets can go to `/frame:implement`.
-
-`ship` is the unattended path from a grilled GitHub issue to its pull request. It drafts the
-tickets by following `to-tickets` and builds them by following `implement`; what it takes
-over from them is written in its own file.
+only skill that applies mason's labels and rules. A project built otherwise stops after
+`to-tickets`; in an agent session, tickets on GitHub go to `/frame:ship <feature>`, and
+tickets anywhere else to `/frame:implement`, which ends on a verified branch.
 
 Skip a step that buys nothing: a need small enough for one ticket can go from `grill`
 straight to `to-tickets`.
@@ -85,8 +82,8 @@ under [contracts/](contracts/), applied by its own skill, never by the core:
 ## Review gates
 
 Quality is checked at three gates (plan, ticket, feature), defined once in
-[REVIEW.md](REVIEW.md) as yes/no checklists that do not depend on who runs them: a person
-today, an agent later. The plugin runs gate A itself, in `to-tickets`, and prepares what
+[REVIEW.md](REVIEW.md) as yes/no checklists that a person or an agent runs unchanged. The
+plugin runs gate A itself, in `to-tickets`, and prepares what
 gates B and C need: tickets whose criteria are checkable by a test that can fail — specified as cases, so the
 tests can be written before the code — and a
 review sheet (rule/scenario → ticket → check) posted on the feature. When you add a check,
@@ -134,7 +131,7 @@ rather than overriding it silently: _Contradicts ADR-0007 — reopening it becau
 
 A need may call for a lasting documentation change: a decision record, a business rule.
 These skills **draft** them; they never write them. The draft travels in the spec and lands
-in the one ticket that makes it true, to be written in the same pull request as the code.
+in the one ticket that makes it true, to be written in the same change as the code.
 
 Propose a decision record only when all three hold: hard to reverse; surprising without
 context; a real trade-off with genuine alternatives. Most needs produce none. Leave its

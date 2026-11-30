@@ -173,10 +173,9 @@ is `fail`.
 With the user's explicit approval of the exact content, create the tickets in dependency
 order, blockers first, so each can reference real numbers:
 
-- **Same system as the feature, native links available** (GitHub): create each as a
-  sub-issue of the feature with its blockers — `gh issue create --parent <feature>
-  --blocked-by <n>,<n> --title … --body-file -`. **Apply no label**: priorities, the feature-test
-  Ticket and the readiness labels belong to a downstream skill (Step 8).
+- **Same system as the feature, native links available**: create each as a child of the
+  feature with its blockers, with the tool at hand. **Apply no label**: priorities, the
+  feature-test Ticket and the readiness labels belong to a downstream skill (Step 8).
 - **Feature on another system**: create the tickets in the tracker and, as the last line of
   each body, the feature's URL as a plain reference.
 - Do not close or edit the feature or any existing item (the review sheet below is a new
@@ -200,7 +199,8 @@ same conversation (Handing over to the next step, in the conventions):
 
 - the project is built by mason → `/frame:to-mason`, which applies the priorities and labels,
   adds the feature-test Ticket and releases the work;
-- the tickets are on GitHub and are built in an agent session → `/frame:implement <feature>`;
+- the tickets are built in an agent session → the command the conventions give for their
+  tracker;
 - anything else → say that no skill covers it, and leave the tickets as they are.
 
 ## Ticket template
@@ -257,8 +257,8 @@ Stop and say what is unclear or contradicts the code. Do not choose an interpret
 
 ## Documentation update
 
-<Only when this ticket carries one: the full draft, to write in the same pull request as
-the code. Omit otherwise.>
+<Only when this ticket carries one: the full draft, to write in the same change as the
+code. Omit otherwise.>
 
 ## Out of scope
 

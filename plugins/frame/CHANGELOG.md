@@ -6,6 +6,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `ARCHITECTURE.md`: the thinking, building and tooling layers of the skills.
+
+### Changed
+
+- **Breaking:** `implement` builds tickets from any source into a verified branch. It no
+  longer pushes, opens a pull request, updates GitHub or posts a run report. On GitHub, use
+  `/frame:ship <issue>`.
+- `ship` holds everything GitHub: preflight, trusted authors, statuses, comments, pull
+  request, CI and run report. It also builds an issue that already is a ticket with
+  checkable acceptance criteria, without asking for a complete specification.
+- `to-spec` and `to-tickets` publish with the tool at hand and hold no GitHub command.
+
 ## [0.4.0] - 2026-11-28
 
 ### Added

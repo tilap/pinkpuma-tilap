@@ -36,6 +36,10 @@ restructuring one.
 5. **One focused commit per logical change.** A new plugin, or a change confined to one
    plugin, gets its own commit.
 
+6. **`frame` keeps its layers.** Read
+   [plugins/frame/ARCHITECTURE.md](plugins/frame/ARCHITECTURE.md) before changing one of its
+   skills.
+
 ## Adding a skill
 
 1. Create `plugins/<plugin>/skills/<skill>/SKILL.md` with portable frontmatter and body.

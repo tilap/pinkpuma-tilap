@@ -1,8 +1,8 @@
 # Run report
 
 One comment per run on the feature, saying what the run consumed and what made it harder.
-Posted by `implement` and `ship`. Its format is fixed so that reports can be compared and
-parsed: same headings, columns, order and labels in every report.
+Posted by `ship`. Its format is fixed so that reports can be compared and parsed: same
+headings, columns, order and labels in every report.
 
 ## Collect during the run
 
@@ -70,7 +70,7 @@ command: ship | feature: #42 | run: 1 | status: completed | tool: claude-code
 
 | Field     | Value                                                   |
 | --------- | ------------------------------------------------------- |
-| `command` | `ship` or `implement`: the command the person typed     |
+| `command` | `ship`: the command the person typed                    |
 | `feature` | The issue number                                        |
 | `run`     | 1 plus the number of run reports already on the feature |
 | `status`  | `completed` or `stopped`                                |

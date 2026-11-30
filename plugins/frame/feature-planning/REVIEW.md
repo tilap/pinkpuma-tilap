@@ -7,7 +7,7 @@ every item is a yes/no question, names the **evidence** that answers it, and say
 judgement" without saying on what.
 
 The plugin runs gate A (it plans) and, for mason, the release check. `implement` has gate C
-run by a fresh agent before it opens the pull request, and reviews each ticket against its
+run by a fresh agent on the finished feature branch, and reviews each ticket against its
 criteria. With mason, gates B and C are carried out downstream, on the pull requests the
 system opens; the plugin prepares their inputs so the reviewer has everything at hand:
 criteria that can fail in the tickets, and a review sheet on the feature.
@@ -16,7 +16,7 @@ criteria that can fail in the tickets, and a review sheet on the feature.
 | -------------- | --------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- |
 | **A. Plan**    | Before the tickets are released                     | Spec, tickets as published, review sheet                | the person, with `to-tickets`; a fresh agent, with `ship` |
 | **B. Ticket**  | Each ticket's pull request, into the feature branch | The ticket body, the diff, the check results            | downstream                                                |
-| **C. Feature** | The final pull request                              | The feature body, the review sheet, the cumulative diff | downstream, or `implement`                                |
+| **C. Feature** | The finished feature, before it merges              | The feature body, the review sheet, the cumulative diff | downstream, or `implement`                                |
 
 ## How to report
 
@@ -52,9 +52,9 @@ Run after the tickets are published and before any ready label is added.
    an outcome for it, or the spec says it is not concerned and why.
 10. **No decision hidden in a ticket.** Nothing in a ticket body answers a question the
     spec lists as open.
-11. **Tickets are readable.** Each ticket has a title and a body, is a sub-issue of the feature
-    where the tracker has them, and its blockers are set. *Evidence*: the checks table of
-    `to-tickets` Step 6.
+11. **Tickets are readable.** Each ticket has a title and a body, is a child of the feature
+    where the tracker has such links, and its blockers are set. *Evidence*: the checks table
+    of `to-tickets` Step 6.
 12. **Tests are specified first.** Each ticket has a Tests section — cases in Given / When /
     Then covering its rules and scenarios, the interface under test named, the test file and
     framework given — or an explicit `Tests: none` with its reason and the existing check

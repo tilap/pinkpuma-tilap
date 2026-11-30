@@ -87,6 +87,15 @@ for (const file of markdownFiles) {
   }
 }
 
+// frame layers: only its tooling skills run GitHub commands (plugins/frame/ARCHITECTURE.md).
+const frameSkills = join(root, "plugins", "frame", "skills");
+for (const file of walk(frameSkills).filter((path) => path.endsWith(".md"))) {
+  const skill = relative(frameSkills, file).split("/")[0];
+  if (!["ship", "to-mason"].includes(skill) && /\bgh [a-z]/.test(readFileSync(file, "utf8"))) {
+    fail("layers", `${rel(file)}: holds a gh command, which only a tooling skill may`);
+  }
+}
+
 // DEFAULT_USAGE.md is one bullet that names its own skill.
 for (const file of walk(join(root, "plugins")).filter((path) => path.endsWith("DEFAULT_USAGE.md"))) {
   const skill = file.split("/").at(-2);
