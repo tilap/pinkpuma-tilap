@@ -31,12 +31,6 @@ opening its pull request. It approves nothing else: no label, no closing by hand
 to the feature's title or text beyond ticking criteria, no merge of the pull request, no
 commit or push to the default branch, no force-push, no new project or field.
 
-## Run report
-
-Measure the run from the start of the command, build included, and post its report on the
-feature as [METRICS.md](../../feature-planning/METRICS.md) says. Read that file again
-before writing it.
-
 ## Telemetry markers
 
 A marker is a line an outside tool reads to measure the run. Write it alone on its line,
@@ -224,8 +218,8 @@ Act on its events:
 ## 8. Comments
 
 Comment only for a blocker, a deviation from the specification, or a constraint that
-changes it, besides the plan, the review sheet, the state comment and the run report. Never
-post progress: the state comment is edited, not repeated. End every other comment with
+changes it, besides the plan, the review sheet and the state comment. Never post progress:
+the state comment is edited, not repeated. End every other comment with
 `<!-- frame -->`. A blocker goes on the issue concerned, with what `implement` § 2 says to
 state. Do not repeat a blocker already posted.
 
@@ -241,5 +235,5 @@ command resumes the run.
 
 ## 10. Final reply
 
-What `implement` § 5 lists, read on GitHub too, with the pull request and run report links,
-the tickets published and a link to each comment awaiting a decision.
+What `implement` § 5 lists, read on GitHub too, with the pull request link, the tickets
+published and a link to each comment awaiting a decision.
