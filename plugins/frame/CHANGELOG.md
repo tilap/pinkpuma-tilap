@@ -27,6 +27,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   ticket carries, a test no correct code can pass, a command that cannot run or wrong
   behaviour blocks; the rest is reported and left unfixed. A blocking finding left after the second review is fixed and stated, and
   the run stops only when the fix needs a decision.
+- A ticket names its test cases instead of giving them as Given / When / Then data. Gate A
+  loses its item on numeric results, and the items after it move up by one.
 
 ## [0.4.0] - 2026-11-28
 

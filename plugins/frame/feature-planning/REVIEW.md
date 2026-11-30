@@ -70,27 +70,20 @@ Run after the tickets are published and before any ready label is added.
 11. **Tickets are readable.** Each ticket has a title and a body, is a child of the feature
     where the tracker has such links, and its blockers are set. *Evidence*: the checks table
     of `to-tickets` Step 6.
-12. **Tests are specified first.** Each ticket has a Tests section — cases in Given / When /
-    Then covering its rules and scenarios, the interface under test named, the test file and
-    framework given — or an explicit `Tests: none` with its reason and the existing check
-    that guards it. *Evidence*: per ticket, the cases or the reason. *On fail*: write the
-    cases, or state why there are none; a ticket cannot go out without one or the other.
-13. **Every numeric Then is produced by its own Given.** For each case whose Then holds a
-    number (a page size, a cap, a count after a filter), the Given seeds the data that
-    yields that number, past the bound when there is one, and no case relies on two sets of
-    data. *Evidence*: per case, the arithmetic from Given to Then in one line. *On fail*:
-    rewrite the Given or split the case; a Then the tests agent must complete by guessing
-    is how it writes a test no implementation can pass.
-
-14. **Shared state is sequenced.** Any two tickets that change the same shared artifact
+12. **Tests are named first.** Each ticket has a Tests section — a named case for each rule
+    and scenario it carries, the interface under test, the test file and framework — or an
+    explicit `Tests: none` with its reason and the existing check that guards it.
+    *Evidence*: per ticket, the cases or the reason. *On fail*: name the cases, or state why
+    there are none; a ticket cannot go out without one or the other.
+13. **Shared state is sequenced.** Any two tickets that change the same shared artifact
     (schema and migrations, lockfile, generated file, configuration) are chained by *blocked
     by*. *Evidence*: the pairs, and the edge that orders each. *On fail*: add the edge.
-15. **Shared rules are set once and consistent.** For each rule several tickets rely on (the
+14. **Shared rules are set once and consistent.** For each rule several tickets rely on (the
     identity or key of a record, a naming rule, an interface), the first ticket that creates
     it states it exactly, and no later ticket's case contradicts it. *Evidence*: per rule, the
     ticket that sets it and the later cases checked against it. *On fail*: correct the first
     ticket, or add the missing ticket, before release.
-16. **Prerequisites exist.** Every package, file, record or decision a ticket names exists on
+15. **Prerequisites exist.** Every package, file, record or decision a ticket names exists on
     the branch work starts from, or is created by a ticket it is blocked by. *Evidence*: per
     name, where it is (branch, or ticket number). *On fail*: merge the prerequisite first.
 
@@ -115,7 +108,7 @@ Run after gate A, before any ready label is added.
 4. **The base branch is ready.** Everything the tickets rely on is merged on the branch the
    feature will be cut from, and nothing is merged on it after the feature opens that the
    feature must see (the feature branch is cut once). *Evidence*: the branch, and the
-   prerequisites of gate A item 16 found on it. *On fail*: merge first, then release.
+   prerequisites of gate A item 15 found on it. *On fail*: merge first, then release.
 5. **The system's settings fit the plan.** The project's mason configuration (parallelism,
    install step, test command) matches what the plan assumes: ticket parallelism is 1 unless
    tickets never touch the same shared files; dependencies are installed before the checks
