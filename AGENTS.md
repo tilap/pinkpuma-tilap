@@ -40,6 +40,11 @@ restructuring one.
    [plugins/frame/ARCHITECTURE.md](plugins/frame/ARCHITECTURE.md) before changing one of its
    skills.
 
+7. **Every plugin works on Claude Code and on Cursor. Non-negotiable.** A skill's
+   instructions never name anything specific to one host: no tool, path, variable, model or
+   command, not even as an example or in parentheses. Describe what to do in neutral words
+   and let each host use its own mechanism.
+
 ## Adding a skill
 
 1. Create `plugins/<plugin>/skills/<skill>/SKILL.md` with portable frontmatter and body.
