@@ -65,13 +65,16 @@ If one fails, stop, say which and give the command that fixes it, and write noth
 - A comment holding a `<!-- frame` marker was written by this plugin, even under the
   user's account. It is a record (plan, review sheet, question), never part of the
   specification: a recommendation it holds is not a decision.
+- The state comment (§ 6) names the branch an earlier run pushed: fetch it and resume from
+  it.
 - A later comment of a person wins over earlier text.
 
 Then pick up from the state read on GitHub:
 
 | State                                                        | Next                                  |
 | ------------------------------------------------------------ | ------------------------------------- |
-| No complete plan comment, no sub-issue                       | § 3                                   |
+| No complete plan comment, no sub-issue, no state comment     | § 3                                   |
+| A state comment, no sub-issue                                | Its single ticket is under way: § 6   |
 | Complete plan comment, some of its tickets missing           | § 5, create only the missing ones     |
 | Sub-issues, no plan comment                                  | They are the tickets: § 6             |
 | Every ticket of the plan published                           | The review sheet if missing, then § 6 |
@@ -148,16 +151,22 @@ specification: read the issues again rather than relying on what drafting left i
 conversation. In git:
 
 - a ticket's commit carries `Refs #<ticket>`;
-- earlier work also shows in the pull request, ticked criteria and blocker comments.
+- earlier work also shows in the state comment, the pull request, ticked criteria and blocker
+  comments.
+
+The **state comment** says where to resume a run cut at any point. Post it once on the
+feature, then edit it: the feature branch, the tickets merged into it and the command that
+resumes the run. Start it with `<!-- frame:state -->`. Push the branch before naming it.
 
 Act on its events:
 
-| Event                                    | Update on GitHub                   |
-| ---------------------------------------- | ---------------------------------- |
-| Ticket started                           | Assign `@me`; status "in progress" |
-| Criterion verified on the feature branch | Tick its checkbox                  |
-| Pull request ready for review (§ 7)      | Status "in review"                 |
-| Ticket or feature blocked                | Status "blocked"; comment (§ 8)    |
+| Event                                    | Update on GitHub                                                   |
+| ---------------------------------------- | ------------------------------------------------------------------ |
+| Ticket started                           | Assign `@me`; status "in progress"; post the state comment if none |
+| Ticket merged                            | Push the feature branch; edit the state comment                    |
+| Criterion verified on the feature branch | Tick its checkbox                                                  |
+| Pull request ready for review (§ 7)      | Status "in review"                                                 |
+| Ticket or feature blocked                | Status "blocked"; comment (§ 8)                                    |
 
 - Statuses apply only to an issue in a project that has a Status field. Map each one to the
   closest existing option (`gh project field-list`); with no close option, leave the status
@@ -186,9 +195,10 @@ Act on its events:
 ## 8. Comments
 
 Comment only for a blocker, a deviation from the specification, or a constraint that
-changes it, besides the plan, the review sheet and the run report. Never post progress. End
-every other comment with `<!-- frame -->`. A blocker goes on the issue concerned, with what
-`implement` § 2 says to state. Do not repeat a blocker already posted.
+changes it, besides the plan, the review sheet, the state comment and the run report. Never
+post progress: the state comment is edited, not repeated. End every other comment with
+`<!-- frame -->`. A blocker goes on the issue concerned, with what `implement` § 2 says to
+state. Do not repeat a blocker already posted.
 
 ## 9. Stops
 

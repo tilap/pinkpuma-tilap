@@ -35,6 +35,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A need is a single ticket unless two results can be delivered separately, other work
   depends on a shared structure, or a part does not fit one run. A few added lines join the
   ticket they depend on. `ship` cuts with the same rule as `to-tickets`.
+- A cut run can be resumed: worktrees live outside temporary directories, `implement` states
+  a "ticket merged" event, and `ship` pushes the feature branch after each ticket and keeps a
+  state comment saying where to resume.
 
 ## [0.4.0] - 2026-11-28
 

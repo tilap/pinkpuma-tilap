@@ -34,20 +34,24 @@ states what else it authorizes.
 - Skip tickets already done. A ticket that belongs to another repository is blocked.
 - Order the tickets from their blocking links, then from the text. An open blocker outside
   the feature blocks the tickets that depend on it.
-- Look for earlier work, the feature branch and the commits that reference a ticket, and
-  resume from it instead of starting over.
+- Look for earlier work: the feature branch, local or on a remote, its worktrees, and the
+  commits that reference a ticket. Resume from it instead of starting over.
 
 ## 2. Events
 
-State each event as it happens: **ticket started**, **criterion verified** (on the feature
-branch), **ticket blocked**. A calling skill acts on them before the work goes on.
+State each event as it happens: **ticket started**, **ticket merged** (into the feature
+branch), **criterion verified** (on that branch), **ticket blocked**. A calling skill acts on
+them before the work goes on.
 
 On a blocker, stop only the work that depends on it. State the problem, why a decision is
 needed, the options, your recommendation and what you expect from the person.
 
 ## 3. Implement
 
-- Never touch uncommitted changes: do all the work in worktrees of your own.
+- Never touch uncommitted changes: do all the work in worktrees of your own, where they
+  outlast the session: the host's worktree directory (`.claude/worktrees/` in Claude Code),
+  else next to the repository, never a temporary directory. Inside the repository, keep them
+  out of its status with the local exclude file, never a committed one.
 - Create the **feature branch** from the up-to-date default branch, named by the project's
   convention, else `feature/<feature identifier or short name>`.
 - Prepare every new worktree the way the project does it (dependencies, local environment
@@ -73,7 +77,8 @@ needed, the options, your recommendation and what you expect from the person.
   its message when it has an identifier.
 - Merge it into the feature branch, one ticket at a time, keeping the history linear:
   rebase the ticket branch on the feature branch, resolve conflicts, run the tests that
-  cover the ticket, and fast-forward when they pass. Then remove its worktree and branch.
+  cover the ticket, and fast-forward when they pass: the ticket is merged. Then remove its
+  worktree and branch.
 - When the review or the tests fail, send the ticket back once with the evidence, then fix
   it yourself. If it still fails, the ticket is blocked and nothing of it is merged.
 - The feature-test ticket changes tests only. When one of its tests shows that the feature

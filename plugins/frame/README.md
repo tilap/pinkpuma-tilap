@@ -61,13 +61,15 @@ assembled feature, the defects of its code included. Each review, of the plan or
 feature, is one full pass and at most one on the corrections, and only a defect that would
 make the build wrong blocks. Tests that call a model run once, after the last correction, on
 the session's model, with one more run of the failed cases. It never weakens or skips a test
-to get it to pass. Run again, it resumes the earlier work.
+to get it to pass. Its worktrees outlast the session. Run again, it resumes the earlier
+work.
 
-On GitHub, `ship` adds what surrounds the build. It assigns the issues, ticks the verified
-acceptance criteria, moves the project status when there is one, comments only for its plan,
-its review sheet, a blocker or a deviation, and stops after two CI fixes that leave a check
-red. It treats as specification only what owners, members and collaborators of the
-repository wrote.
+On GitHub, `ship` adds what surrounds the build. It assigns the issues, pushes the feature
+branch after each ticket, keeps one comment saying where to resume, ticks the verified
+acceptance criteria, moves the project status when there is one, comments otherwise only for
+its plan, its review sheet, a blocker or a deviation, and stops after two CI fixes that
+leave a check red. It treats as specification only what owners, members and collaborators of
+the repository wrote.
 
 Each run of `ship` ends with one report comment on the issue: time and tokens by step and by
 agent, then the notable difficulties, in the fixed format of
