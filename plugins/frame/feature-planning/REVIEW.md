@@ -21,9 +21,24 @@ criteria that can fail in the tickets, and a review sheet on the feature.
 ## How to report
 
 Whoever runs a gate answers **every item** with `pass`, `fail` or `n/a`, and for each
-`fail` or `n/a` one line of evidence. A single `fail` blocks the gate. Do not summarise
-("looks fine"): the point of the list is that nothing is skipped. A reviewer that is an
-agent returns the same table.
+`fail` or `n/a` one line of evidence. A single `fail` blocks the gate, except in an agent
+review (below). Do not summarise ("looks fine"): the point of the list is that nothing is
+skipped. A reviewer that is an agent returns the same table.
+
+## Agent reviews
+
+When `ship` or `implement` has an agent run gate A or gate C:
+
+- A `fail` is **blocking** when it is a ticket contrary to the need or a part of the need no
+  ticket carries, a test no correct code can pass, a command that cannot run, or wrong
+  behaviour. Any other `fail` is a **remark**: the reviewer marks it so, and it is reported
+  and left unfixed.
+- A gate gets one full review. When that finds blocking fails, fix them and have a new
+  reviewer check those corrections and what they changed, nothing else.
+- A blocking fail left after this second review is fixed without another one, covered by a
+  test when it is code, and stated in the run's result and its pull request. Stop only when
+  the fix needs a person's decision.
+- What an item asks as *Evidence* is written for a `fail` or an `n/a`, not for a `pass`.
 
 ## Gate A — Plan (before release)
 
@@ -140,3 +155,6 @@ Run after gate A, before any ready label is added.
 6. **Cross-feature regression.** The project's full check suite passes on the feature
    branch, not only the per-ticket runs.
 7. **The feature body still describes what was built.** If the work diverged, say where.
+8. **The code holds no defect.** Reading the cumulative diff, and running what looks
+   doubtful, no behaviour it adds or changes is wrong. *Evidence*: per defect, the input,
+   the result and the expected one. *On fail*: fix it, with a test.

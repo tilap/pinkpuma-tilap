@@ -92,15 +92,15 @@ needed, the options, your recommendation and what you expect from the person.
 - Have a sub-agent that saw none of the implementation answer every item of **gate C** of
   [REVIEW.md](../../feature-planning/REVIEW.md). Give it the specification as filtered in
   § 1, the review sheet when the feature has one, and the feature branch; it changes
-  nothing. Fix each `fail` and have a new one review again. The gate gets four reviews in
-  all: the first counts, and so does one limited to a correction. A `fail` that remains
-  after the fourth makes the feature incomplete: it is a blocker. Run the gate yourself
-  when the host cannot start a sub-agent.
+  nothing. Correct and review again only as that file says for agent reviews. A fix that
+  needs a decision is a blocker. Run the gate yourself when the host cannot start a
+  sub-agent.
 - While the branch has never been pushed, fold a fix into the commit of the ticket it
   belongs to. Once it has, add a new commit that references the ticket.
 
 ## 5. Result
 
 Keep it short: the feature branch and its worktree, tickets complete and incomplete,
-verification run and its result, failures that predate the work, decisions awaited. Report
-the state read from the repository, not the intended one.
+verification run and its result, failures that predate the work, review remarks left
+unfixed, fixes no review saw, decisions awaited. Report the state read from the repository,
+not the intended one.

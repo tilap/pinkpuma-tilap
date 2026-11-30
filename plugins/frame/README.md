@@ -20,11 +20,10 @@ tickets and build them. Install it in the project where the feature is built.
 agent review the plan, publishes them as sub-issues, builds them by following `implement`,
 and opens one pull request. An issue that has sub-issues, or already is a ticket with
 checkable acceptance criteria, is built as it is. It asks no confirmation. It stops on a
-decision the issue does not hold, a review that keeps failing or a blocker, with the
-question as a comment on the issue; type the same command again once answered. It needs
-`gh` authenticated with the `project` scope and write access to the repository, and refuses
-a project built by mason. A permission mode that lets commands run without asking keeps the
-run unattended.
+decision the issue does not hold or on a blocker, with the question as a comment on the
+issue; type the same command again once answered. It needs `gh` authenticated with the
+`project` scope and write access to the repository, and refuses a project built by mason. A
+permission mode that lets commands run without asking keeps the run unattended.
 
 ## Skills
 
@@ -56,8 +55,10 @@ ticket; it pushes nothing and updates no tracker. With several tickets it delega
 to sub-agents, reviews each diff and runs the ticket's tests before merging it. It chooses
 neither the model nor the effort of a sub-agent. The whole suite runs before the first
 ticket, to know what already fails, and again at the end, then a fresh agent reviews the
-assembled feature. It never weakens or skips a test to get it to pass. Run again, it resumes
-the earlier work.
+assembled feature, the defects of its code included. Each review, of the plan or of the
+feature, is one full pass and at most one on the corrections, and only a defect that would
+make the build wrong blocks. It never weakens or skips a test to get it to pass. Run again,
+it resumes the earlier work.
 
 On GitHub, `ship` adds what surrounds the build. It assigns the issues, ticks the verified
 acceptance criteria, moves the project status when there is one, comments only for its plan,

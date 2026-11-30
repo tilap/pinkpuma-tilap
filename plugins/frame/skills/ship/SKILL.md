@@ -107,17 +107,16 @@ one.
 Then have **a sub-agent that saw none of the drafting** run gate A of
 [REVIEW.md](../../feature-planning/REVIEW.md), started without choosing its model or its
 effort. Give it the specification, the draft tickets with their blockers and the matrix; it
-reads the repository and changes nothing. Item 11 is judged on the drafts. Fix each `fail` and have a new one review again. The gate gets four
-reviews in all: the first counts, and so does one limited to a correction. A `fail` that
-remains after the fourth is a stop. Run the gate yourself when the host cannot start a
-sub-agent.
+reads the repository and changes nothing. Item 11 is judged on the drafts. Correct and
+review again only as that file says for agent reviews: a fix that needs a decision is a
+stop. Run the gate yourself when the host cannot start a sub-agent.
 
 Where `to-tickets` waits for the person, this applies instead:
 
 | `to-tickets`                                              | Here                          |
 | --------------------------------------------------------- | ----------------------------- |
 | Review the list with the user and iterate until approved  | The gate A review replaces it |
-| The user confirms or overrules each `fail`                | Correct it and review again   |
+| The user confirms or overrules each `fail`                | The agent review rules decide |
 | Publish only with explicit approval, then ask to validate | Approved by this run; go on   |
 | Hand over by naming the command to type                   | Go on to § 6                  |
 | Send the user back to `grill`                             | Stop (§ 9) with the question  |
@@ -137,7 +136,8 @@ one. Write each in the ticket it affects as "Decided by default".
    (`gh issue create --parent <feature> --blocked-by <n>,<n> --title … --body-file -`).
    Before creating one, check no sub-issue has its title.
 3. Read the sub-issues and their links back, then post the review sheet of `to-tickets`
-   Step 7, with the issue numbers, ending with `<!-- frame -->`.
+   Step 7, with the issue numbers and the gate A findings left unfixed or fixed without
+   review, ending with `<!-- frame -->`.
 
 ## 6. Build
 
@@ -169,11 +169,13 @@ Act on its events:
 ## 7. Deliver
 
 - Push the feature branch and open one pull request to the default branch: what changes, how
-  it was verified, the failures that predate the work, and `Closes #n` for each fully
-  verified ticket. Use `Refs #n` for the others. The feature gets `Closes` only when it and
-  all its tickets are verified.
+  it was verified, the failures that predate the work, the review findings of the plan and of
+  the feature left unfixed or fixed without review, and `Closes #n` for each fully verified
+  ticket. Use `Refs #n` for the others. The feature gets `Closes` only when it and all its
+  tickets are verified.
 - If anything is incomplete, open the pull request as a draft and leave the statuses of the
-  incomplete issues unchanged.
+  incomplete issues unchanged. A review remark, or a fix no review saw, does not by itself
+  make anything incomplete: the acceptance criteria decide that.
 - Wait for the CI checks and fix their failures under the rules of `implement` § 3. After
   two fixes that leave a check red, stop: turn the pull request back into a draft and report
   a blocker on the feature (§ 8).
@@ -190,8 +192,8 @@ every other comment with `<!-- frame -->`. A blocker goes on the issue concerned
 ## 9. Stops
 
 Stop only for: a failed preflight, a missing or contradictory decision on the need, a
-contradiction with an accepted decision record that the issue does not reopen, a gate that
-still fails, or a blocker of the build or the delivery.
+contradiction with an accepted decision record that the issue does not reopen, a review
+finding whose fix needs a decision, or a blocker of the build or the delivery.
 
 Except for the preflight, put it as one comment on the feature (§ 8), so that it can be
 answered there, and give the same question in your reply. Once it is answered, the same

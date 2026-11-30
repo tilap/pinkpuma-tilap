@@ -9,6 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `ARCHITECTURE.md`: the thinking, building and tooling layers of the skills.
+- Gate C item 8: the final review looks for defects in the code.
 
 ### Changed
 
@@ -21,6 +22,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `to-spec` and `to-tickets` publish with the tool at hand and hold no GitHub command.
 - Sub-agents are started without a chosen model or effort. `implement` no longer asks for a
   less costly model on routine tickets.
+- An agent review, of the plan or of the finished feature, is one full review and at most one
+  of the corrections, instead of four. Only a ticket contrary to the need or a part of it no
+  ticket carries, a test no correct code can pass, a command that cannot run or wrong
+  behaviour blocks; the rest is reported and left unfixed. A blocking finding left after the second review is fixed and stated, and
+  the run stops only when the fix needs a decision.
 
 ## [0.4.0] - 2026-11-28
 
