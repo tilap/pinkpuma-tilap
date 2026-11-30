@@ -48,10 +48,8 @@ needed, the options, your recommendation and what you expect from the person.
 
 ## 3. Implement
 
-- Never touch uncommitted changes: do all the work in worktrees of your own, where they
-  outlast the session: the host's worktree directory (`.claude/worktrees/` in Claude Code),
-  else next to the repository, never a temporary directory. Inside the repository, keep them
-  out of its status with the local exclude file, never a committed one.
+- Never touch uncommitted changes: do all the work in worktrees of your own, never in a
+  temporary directory.
 - Create the **feature branch** from the up-to-date default branch, named by the project's
   convention, else `feature/<feature identifier or short name>`.
 - Prepare every new worktree the way the project does it (dependencies, local environment

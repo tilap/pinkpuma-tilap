@@ -5,7 +5,8 @@
 ```
 
 Take one feature from its options to a pull request: settle the decisions, then publish the
-tickets and build them. Install it in the project where the feature is built.
+tickets and build them. Install it in the project where the feature is built. It is
+compatible with Claude Code and Cursor.
 
 ## From a ticket to a pull request
 
