@@ -72,11 +72,9 @@ its plan, its review sheet, a blocker or a deviation, and stops after two CI fix
 leave a check red. It treats as specification only what owners, members and collaborators of
 the repository wrote.
 
-Each run of `ship` ends with one report comment on the issue: time and tokens by step and by
-agent, then the notable difficulties, in the fixed format of
-[METRICS.md](feature-planning/METRICS.md). Token counts come from
-[scripts/tokens.py](scripts/tokens.py), a quick solution that reads Claude Code's local session
-journals (needs `python3`); elsewhere, or if it fails, they are `n/a`. Only the counts are posted.
+While it runs, `ship` writes telemetry markers, short `[telemetry …]` lines: one in its
+replies when a step starts and when the run ends, and one at the top of each brief and
+follow-up sent to a sub-agent. A telemetry service can read them to measure the run.
 
 Shared rules, review gates and tracker contracts are in
 [feature-planning/](feature-planning/): [CONVENTIONS.md](feature-planning/CONVENTIONS.md),

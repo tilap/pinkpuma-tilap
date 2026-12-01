@@ -4,12 +4,12 @@ For whoever changes a skill of this plugin. No skill loads this file.
 
 ## Layers
 
-| Layer    | Skills                           | Deals with                                                                                       |
-| -------- | -------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Thinking | `grill`, `to-spec`, `to-tickets` | The need and how to slice it. Publishes with the tool at hand.                                   |
-| Building | `implement`                      | Code and git: tickets in, verified branch out. Pushes nothing, writes to no tracker.             |
-| Tooling  | `ship` (GitHub)                  | Issues, trusted authors, sub-issues, statuses, comments, pull request, CI, resume, run report.   |
-| Tooling  | `to-mason` (mason on GitHub)     | Labels and release to mason, under [its contract](feature-planning/contracts/mason.md).          |
+| Layer    | Skills                           | Deals with                                                                                            |
+| -------- | -------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Thinking | `grill`, `to-spec`, `to-tickets` | The need and how to slice it. Publishes with the tool at hand.                                        |
+| Building | `implement`                      | Code and git: tickets in, verified branch out. Pushes nothing, writes to no tracker.                  |
+| Tooling  | `ship` (GitHub)                  | Issues, trusted authors, sub-issues, statuses, comments, pull request, CI, resume, telemetry markers. |
+| Tooling  | `to-mason` (mason on GitHub)     | Labels and release to mason, under [its contract](feature-planning/contracts/mason.md).               |
 
 `explore` stands apart from these layers.
 

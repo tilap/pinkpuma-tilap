@@ -66,7 +66,7 @@ needed, the options, your recommendation and what you expect from the person.
 - Brief a sub-agent with the ticket's specification as filtered in § 1, copied in full so
   that it does not read it elsewhere, its worktree, its scope, the constraints, the
   acceptance criteria and the expected report: changes, tests run with their results,
-  criteria met, blockers, difficulties met. It runs only the tests that cover its ticket.
+  criteria met, blockers. It runs only the tests that cover its ticket.
   Sub-agents never commit, push or write to a tracker or a code host.
 - Independent tickets run in parallel, each in its own worktree. Tickets that share a
   database, a port, migrations or a lockfile run one at a time.

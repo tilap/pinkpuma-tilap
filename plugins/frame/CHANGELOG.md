@@ -10,15 +10,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `ARCHITECTURE.md`: the thinking, building and tooling layers of the skills.
 - Gate C item 8: the final review looks for defects in the code.
+- `ship` writes telemetry markers: one when a step starts and when the run ends, and one on
+  the first line of each brief and follow-up sent to a sub-agent.
 
 ### Changed
 
 - **Breaking:** `implement` builds tickets from any source into a verified branch. It no
-  longer pushes, opens a pull request, updates GitHub or posts a run report. On GitHub, use
+  longer pushes, opens a pull request or updates GitHub. On GitHub, use
   `/frame:ship <issue>`.
 - `ship` holds everything GitHub: preflight, trusted authors, statuses, comments, pull
-  request, CI and run report. It also builds an issue that already is a ticket with
-  checkable acceptance criteria, without asking for a complete specification.
+  request and CI. It also builds an issue that already is a ticket with checkable
+  acceptance criteria, without asking for a complete specification.
 - `to-spec` and `to-tickets` publish with the tool at hand and hold no GitHub command.
 - Sub-agents are started without a chosen model or effort. `implement` no longer asks for a
   less costly model on routine tickets.
@@ -38,6 +40,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A cut run can be resumed: worktrees live outside temporary directories, `implement` states
   a "ticket merged" event, and `ship` pushes the feature branch after each ticket and keeps a
   state comment saying where to resume.
+
+### Removed
+
+- **Breaking:** the run report. No comment gives the time, tokens and difficulties of a run;
+  `feature-planning/METRICS.md` and `scripts/tokens.py` are removed.
 
 ## [0.4.0] - 2026-11-28
 
